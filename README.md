@@ -1,0 +1,153 @@
+# AI Email Reply Generator — Frontend
+
+An AI-powered email assistant built with React that helps users generate clear, professional, and context-aware email replies in seconds. The application provides a simple interface where users can enter email content, select a preferred tone, and generate a reply using a Spring Boot backend integrated with Google's Gemini API.
+
+## Overview
+
+Writing professional email replies can be time-consuming. This application simplifies the process by using generative AI to create suggested responses based on the original email and the user's selected tone.
+
+The frontend communicates with a Spring Boot REST API to generate replies and displays the results through an interactive user interface.
+
+## Features
+
+- **AI-Powered Reply Generation:** Generate suggested email replies from existing email content.
+- **Customizable Tone:** Select a preferred tone for the generated response.
+- **Interactive Interface:** Enter email content and view generated replies in one place.
+- **REST API Integration:** Communicate with a Spring Boot backend using Axios.
+- **Loading and Error Handling:** Provide feedback while requests are being processed and when errors occur.
+- **Reusable React Components:** Organize the user interface using React components and state management.
+
+## Tech Stack
+
+- **Frontend:** React.js
+- **Build Tool:** Vite
+- **Language:** JavaScript (ES6+)
+- **Styling:** CSS
+- **HTTP Client:** Axios
+- **Backend:** Spring Boot REST API
+- **AI Integration:** Google Gemini API through the backend
+
+## Application Workflow
+
+1. The user enters the original email content.
+2. The user selects a preferred response tone.
+3. The React frontend sends a request to the Spring Boot backend.
+4. The backend processes the request using the Gemini API.
+5. The generated reply is returned to the frontend and displayed to the user.
+
+## Getting Started
+
+### Prerequisites
+
+Make sure the following are installed:
+
+- Node.js and npm
+- Git
+- A running instance of the AI Email Reply Generator Spring Boot backend
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone YOUR_FRONTEND_REPOSITORY_URL
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd email-writer-react
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Configure the backend API URL**
+
+Update the Axios request URL in your React code to point to the running Spring Boot backend.
+
+For local development, the backend endpoint is:
+
+```text
+http://localhost:8080/api/email/generate
+```
+
+For production, use the deployed HTTPS backend URL instead of `localhost`.
+
+**5. Start the development server**
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in the terminal, usually `http://localhost:5173`.
+
+## Project Structure
+
+```text
+email-writer-react/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── .gitignore
+├── index.html
+├── package.json
+├── package-lock.json
+└── vite.config.js
+```
+
+## Backend Integration
+
+The frontend sends email content and the selected tone to the Spring Boot REST API.
+
+**Endpoint:** `POST /api/email/generate`
+
+Example request body:
+
+```json
+{
+  "emailContent": "Thank you for your application. We would like to schedule an interview.",
+  "tone": "Professional"
+}
+```
+
+The backend communicates with the Gemini API and returns the generated reply to the frontend.
+
+> The exact request and response formats should match the backend implementation.
+
+## Production Deployment
+
+The frontend can be deployed to a static hosting platform such as Vercel.
+
+Before deployment:
+
+- Configure the production backend API URL.
+- Ensure the backend allows requests from the deployed frontend origin.
+- Use HTTPS for production communication.
+- Keep API keys and other sensitive credentials out of frontend code.
+- Test reply generation against the deployed backend.
+
+## Future Enhancements
+
+- Chrome extension integration for convenient email reply generation.
+- Additional response tones and customization options.
+- Copy-to-clipboard functionality for generated replies.
+- Improved mobile responsiveness and accessibility.
+- User authentication and usage controls.
+
+## Author
+
+**Princy Sahu**
+
+Computer Science | Java Backend Development | React.js | Spring Boot | REST APIs
+
+GitHub: [Add your GitHub profile URL](https://github.com/)
+
+
